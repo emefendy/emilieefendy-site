@@ -46,7 +46,11 @@ export function PositionPage({ slug, onOpenSlides }: { slug: string; onOpenSlide
   const { show } = job;
   return (
     <>
-      <Article kicker={job.meta} title={job.lab ?? job.org} subtitle={job.lab ? `${job.role}, ${job.org}` : job.role}>
+      <Article
+        kicker={job.meta}
+        title={job.lab ?? job.org}
+        subtitle={job.lab ? `${job.role}, ${job.org}${job.pi ? `, with ${job.pi}` : ''}` : job.role}
+      >
         {job.desc.map((d) => (
           <p key={d}>{d}</p>
         ))}
@@ -81,6 +85,16 @@ export function SchoolPage({ slug }: { slug: string }) {
             <li key={c}>{c}</li>
           ))}
         </ul>
+        {school.upcoming && (
+          <>
+            <p className="label">{school.upcoming.term}</p>
+            <ul className="bullets">
+              {school.upcoming.courses.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </>
+        )}
         {school.orgs && (
           <>
             <p className="label">Organizations</p>

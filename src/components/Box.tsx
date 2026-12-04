@@ -68,8 +68,8 @@ type EntryProps = {
   title: string;
   /** grey mono text at the right of the title bar, like "2023–25" */
   when?: string;
-  /** a grey mono line at the top of the body, like the role */
-  meta?: string;
+  /** grey mono lines at the top of the body, like the role */
+  meta?: readonly string[];
   /** the entry's own page */
   to?: string;
   delay?: number;
@@ -85,7 +85,13 @@ export function Entry({ title, when, meta, to, delay = 0, children }: EntryProps
         {when && <span className="when">{when}</span>}
       </div>
       <div className="entry-body">
-        {meta && <p className="entry-meta">{meta}</p>}
+        {meta && (
+          <p className="entry-meta">
+            {meta.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </p>
+        )}
         {children}
         {to && (
           <p className="entry-more">

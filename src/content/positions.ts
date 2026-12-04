@@ -66,14 +66,15 @@ export const POSITIONS: readonly Position[] = [
   {
     slug: 'rice',
     area: 'lab',
-    org: 'Rice University Quantum Initiative',
-    lab: 'Dr. Tirthak Patel’s lab',
+    org: 'Rice University Quantum Computing Initiative',
+    lab: 'PTL Lab',
+    pi: 'Dr. Tirthak Patel',
     role: 'Quantum Applications Student Researcher',
     meta: 'Houston, TX · Jan 2023 – Aug 2025',
     summary:
       'Proposed and led a lab team studying applications of Grover’s algorithm to k-SAT problems. Also contributed to QCAiEd, a multidisciplinary project with Rice’s Education Department funded by a Rice Undergraduate Scholars Program grant.',
     desc: [
-      'Researched quantum applications in Dr. Tirthak Patel’s lab from 2023 to 2025.',
+      'Researched quantum applications in the PTL Lab with Dr. Tirthak Patel from 2023 to 2025.',
       'Proposed and led a lab team studying applications of Grover’s algorithm to k-SAT problems.',
       'Contributed to QCAiEd, a multidisciplinary project with Rice’s Education Department funded by a Rice Undergraduate Scholars Program grant.',
     ],
@@ -83,13 +84,14 @@ export const POSITIONS: readonly Position[] = [
     slug: 'nc-state',
     area: 'lab',
     org: 'NC State Department of Computer Science',
-    lab: 'Dr. Veronica Catete’s lab',
+    lab: 'Game2Learn Lab',
+    pi: 'Dr. Veronica Catete',
     role: 'Software Engineering Intern',
     meta: 'Raleigh, NC · Jun 2023 – Aug 2023',
     summary:
       'On an NSF-funded project, developed Python applications that bring computational thinking into non-STEM K-12 courses in under-resourced schools, and led user testing with teachers and students.',
     desc: [
-      'Worked in Dr. Veronica Catete’s lab on an NSF-funded computing education project.',
+      'Worked in the Game2Learn Lab with Dr. Veronica Catete on an NSF-funded computing education project.',
       'Developed Python applications used in under-resourced K-12 classrooms to integrate computational thinking into non-STEM courses.',
       'Led user testing with teachers and students and revised each application based on their feedback.',
     ],

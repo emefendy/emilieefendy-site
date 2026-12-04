@@ -376,6 +376,9 @@ a.row-in:hover .row-lead {
   line-height: 1.5;
   color: var(--muted);
 }
+.entry-meta span {
+  display: block;
+}
 .entry-body .entry-more {
   margin-top: 8px;
 }

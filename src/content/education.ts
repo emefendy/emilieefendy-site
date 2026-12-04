@@ -1,20 +1,22 @@
 export type Org = { name: string; role?: string };
 
 const HARVARD_COURSES = [
-  'AI Agents & Multi-Agent Systems',
-  'Reinforcement Learning',
+  'Evolving Morality in AI',
   'Machine Learning (MIT)',
-  'Game Theory for Social Behavior',
-  'Systems Programming & Machine Organization',
-  'Data Structures & Algorithms',
   'Algorithms & Limitations',
-  'Probability',
-  'Statistical Inference',
-  'Proof-based Linear Algebra & Vector Calculus',
-  'Quantum Mechanics',
+  'Systems Programming & Machine Organization',
   'Theoretical Physics (Course Assistant)',
-  'Evolving Morality: From Primordial Soup to Superintelligent Machines',
+  'Quantum Mechanics',
+  'Linear Algebra',
+  'Mechanics',
+  'Game Theory',
 ];
+
+/** Courses I'm enrolled in next term. */
+const HARVARD_UPCOMING = {
+  term: 'Spring 2027',
+  courses: ['Agents & Multi-Agent Systems', 'Deep Learning', 'Reinforcement Learning'],
+};
 
 const HARVARD_ORGS: readonly Org[] = [
   { name: 'Harvard Tech for Social Good', role: 'Executive Board & Senior Software Engineer' },
@@ -32,6 +34,7 @@ export type School = {
   degree: string;
   place: string;
   courses: readonly string[];
+  upcoming?: { term: string; courses: readonly string[] };
   orgs?: readonly Org[];
 };
 
@@ -41,6 +44,7 @@ export const HARVARD: School = {
   degree: 'A.B. in Computer Science & Physics, concurrent S.M. in Computer Science',
   place: 'Cambridge, MA',
   courses: HARVARD_COURSES,
+  upcoming: HARVARD_UPCOMING,
   orgs: HARVARD_ORGS,
 };
 

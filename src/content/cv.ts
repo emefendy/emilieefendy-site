@@ -1,14 +1,5 @@
 export type Entry = { title: string; sub?: string };
 
-/** The courses most relevant to my research, shown on the CV; the full list is on the Harvard page. */
-export const SELECTED_COURSES: readonly string[] = [
-  'AI Agents & Multi-Agent Systems',
-  'Reinforcement Learning',
-  'Machine Learning (MIT)',
-  'Game Theory for Social Behavior',
-  'Systems Programming & Machine Organization',
-];
-
 export const TEACHING: readonly Entry[] = [
   { title: 'Theoretical Physics, Harvard University', sub: 'Course assistant: office hours and grading' },
   {

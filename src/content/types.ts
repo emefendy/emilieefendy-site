@@ -15,8 +15,10 @@ export type Position = {
   slug: string;
   area: Area;
   org: string;
-  /** the faculty lab, for lab research */
+  /** the lab, for lab research */
   lab?: string;
+  /** the faculty member the lab work was with */
+  pi?: string;
   role: string;
   /** "City, ST · Mon YYYY – Mon YYYY" */
   meta: string;

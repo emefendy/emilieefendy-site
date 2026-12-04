@@ -29,11 +29,11 @@ export const BIO: readonly Rich[] = [
     '.',
   ],
   [
-    'Most recently, at QuEra, I designed and built a three-agent system for photonics R&D, with per-agent tool scopes, human-gated actions and skills tied to evals. Before that, I did research in ',
-    { text: 'Dr. Tirthak Patel’s lab', to: '/research/rice' },
-    ' at Rice and ',
-    { text: 'Dr. Veronica Catete’s lab', to: '/research/nc-state' },
-    ' at NC State.',
+    'Most recently, at QuEra, I designed and built a three-agent system for photonics R&D, with per-agent tool scopes, human-gated actions and skills tied to evals. Before that, I did research in the ',
+    { text: 'PTL Lab', to: '/research/rice' },
+    ' at the Rice University Quantum Computing Initiative, with Dr. Tirthak Patel, and in the ',
+    { text: 'Game2Learn Lab', to: '/research/nc-state' },
+    ' at NC State, with Dr. Veronica Catete.',
   ],
   [
     'I also build software for ',
@@ -46,6 +46,6 @@ export const BIO: readonly Rich[] = [
 export const HIGHLIGHTS: readonly { label: string; to: string; note: string }[] = [
   { label: 'QuEra', to: '/research/quera', note: 'a human-gated three-agent system for photonics R&D' },
   { label: 'Mercor', to: '/research/mercor', note: 'agent evaluation for frontier AI labs' },
-  { label: 'Patel lab, Rice', to: '/research/rice', note: 'Grover’s algorithm for k-SAT' },
-  { label: 'Catete lab, NC State', to: '/research/nc-state', note: 'NSF-funded computing education' },
+  { label: 'PTL Lab, Rice', to: '/research/rice', note: 'Grover’s algorithm for k-SAT' },
+  { label: 'Game2Learn Lab, NC State', to: '/research/nc-state', note: 'NSF-funded computing education' },
 ];

@@ -8,7 +8,6 @@ import {
   PROJECT_GROUPS,
   PROJECTS,
   SCHOOLS,
-  SELECTED_COURSES,
   SOCIALS,
   TEACHING,
   type Position,
@@ -16,8 +15,9 @@ import {
 import { Box, Entry, Row } from '../components/Box';
 import { years } from '../routes';
 
-/** "Quantum Applications Student Researcher · Rice University Quantum Initiative" for lab work, else role and city. */
-const roleLine = (p: Position) => (p.lab ? `${p.role} · ${p.org}` : `${p.role} · ${p.meta.split(' · ')[0] ?? ''}`);
+/** The grey lines under a research card's title: the role, then the institution and PI for lab work or the city. */
+const metaLines = (p: Position) =>
+  p.lab ? [p.role, p.pi ? `${p.org} · with ${p.pi}` : p.org] : [`${p.role} · ${p.meta.split(' · ')[0] ?? ''}`];
 
 export function Research() {
   return (
@@ -31,7 +31,7 @@ export function Research() {
               key={p.slug}
               title={p.lab ?? p.org}
               when={years(p.meta)}
-              meta={roleLine(p)}
+              meta={metaLines(p)}
               to={positionPath(p)}
               delay={(a * 2 + i) * 60}
             >
@@ -89,10 +89,11 @@ export function Cv() {
           <Row key={t.title} title={t.title} sub={t.sub} />
         ))}
       </Box>
-      <Box title="Selected coursework" delay={180}>
-        {SELECTED_COURSES.map((c) => (
-          <Row key={c} title={c} />
-        ))}
+      <Box title="Coursework" delay={180}>
+        {SCHOOLS.flatMap((s) => [
+          ...s.courses.map((c) => <Row key={c} title={c} />),
+          ...(s.upcoming?.courses.map((c) => <Row key={c} title={c} note={s.upcoming?.term.toLowerCase()} />) ?? []),
+        ])}
       </Box>
       <Box title="Leadership" delay={240}>
         {LEADERSHIP.map((l) => (
