@@ -16,11 +16,12 @@ npm run build    # → dist/
 ## Where things are
 
 - `src/content/` – everything the site says, as typed data. Edit this, not the components.
-  The home page's bio, highlights and nav are in `site.ts`.
-- `src/pages/` – `Home`, the three list pages (`Lists.tsx`: experience, projects, awards) and
-  the detail pages (`Details.tsx`: one per project, internship and school).
-- `src/components/` – the header (`Layout`), titled list boxes (`Box`, `Row`), the detail page
-  frame (`Article`, `Pager`), slide strips and the slide viewer.
+  The home page's bio, highlights and nav are in `site.ts`; research and work positions in
+  `positions.ts`; the rest of the CV in `cv.ts` and `education.ts`.
+- `src/pages/` – `Home`, the three list pages (`Lists.tsx`: research, projects, cv) and
+  the detail pages (`Details.tsx`: one per position, project and school).
+- `src/components/` – the header (`Layout`), titled list boxes and research cards (`Box`, `Row`,
+  `Entry`), the detail page frame (`Article`, `Pager`), slide strips and the slide viewer.
 - `src/routes.ts` – which path shows which page (tested). `src/router.tsx` – links and history.
 - `public/` – images, slide decks, `CNAME`.
 

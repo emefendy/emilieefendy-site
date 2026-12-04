@@ -1,5 +1,5 @@
 import { deck } from './deck';
-import type { Project } from './types';
+import type { Project, ProjectGroup } from './types';
 
 const ALSF_SCREENS = [
   'Fundraisers near you',
@@ -12,6 +12,7 @@ const ALSF_SCREENS = [
 export const PROJECTS: readonly Project[] = [
   {
     slug: 'chw-central',
+    group: 'software',
     tags: 'Senior SWE · RAG · WordPress',
     title: 'Central Healthcare Workers',
     nonprofit: true,
@@ -40,6 +41,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'computers-4-people',
+    group: 'software',
     tags: 'SWE · Electron · Next.js · Computer use',
     title: 'Computers 4 People',
     nonprofit: true,
@@ -66,6 +68,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: '412-food-rescue',
+    group: 'software',
     tags: 'SWE · i18n · 3 languages',
     title: '412 Food Rescue',
     nonprofit: true,
@@ -90,6 +93,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'steel-city-codes',
+    group: 'outreach',
     tags: 'Executive Director of Events · Hackathons',
     title: 'Steel City Codes',
     nonprofit: true,
@@ -121,6 +125,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'alsf',
+    group: 'design',
     tags: 'Project Lead · UX · Figma',
     title: 'Alex’s Lemonade Stand Foundation',
     nonprofit: true,
@@ -162,6 +167,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'first-racquet',
+    group: 'design',
     tags: 'Project Lead · UX · iOS',
     title: 'First Racquet',
     nonprofit: true,
@@ -196,6 +202,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'breakthrough',
+    group: 'outreach',
     tags: 'Researcher · Physics · Global finalist',
     title: 'Breakthrough Junior Challenge',
     when: 'Global Physics Finalist, 1 of 5 ($400K grand prize)',
@@ -222,9 +229,10 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'evergreen',
+    group: 'design',
     tags: 'iOS Developer · SwiftUI · Pitch',
     title: 'For Evergreen',
-    when: 'Pitched @ Technovation Houston · 2024',
+    when: 'Pitched at Technovation Houston, 2024',
     body: [
       {
         kind: 'p',
@@ -246,6 +254,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'wecode',
+    group: 'outreach',
     tags: 'Executive Director of Programming · Conference',
     title: 'Harvard WECode x Build@HUB Vietnam',
     when: 'Director of Programming · Harvard WECode',
@@ -277,3 +286,15 @@ export const PROJECTS: readonly Project[] = [
     links: [{ label: 'Harvard WECode', href: 'https://www.wecodeconference.com/' }],
   },
 ];
+
+/** The boxes on the projects page, in order. */
+export const PROJECT_GROUPS: readonly { id: ProjectGroup; title: string }[] = [
+  { id: 'software', title: 'Software for nonprofits' },
+  { id: 'design', title: 'Product design' },
+  { id: 'outreach', title: 'Outreach & science communication' },
+];
+
+/** Projects in the order the projects page shows them. */
+export const PROJECTS_IN_ORDER: readonly Project[] = PROJECT_GROUPS.flatMap((g) =>
+  PROJECTS.filter((p) => p.group === g.id),
+);

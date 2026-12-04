@@ -323,6 +323,63 @@ a.row-in:hover .row-lead {
   color: #1f2937;
 }
 
+/* ---------- research cards ---------- */
+
+.area + .area {
+  margin-top: 40px;
+}
+.area-title {
+  margin: 0 5px 12px;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 600;
+}
+
+.entry {
+  margin-bottom: 20px;
+}
+.entry .box-head h3 {
+  margin: 0 0 0 5px;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 600;
+}
+.entry .box-head h3 a {
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.entry .box-head h3 a:hover {
+  color: var(--rust);
+}
+.when {
+  flex: none;
+  margin-right: 5px;
+  padding-left: 15px;
+  font-weight: 200;
+  color: var(--muted);
+}
+.entry-body {
+  padding: 12px 15px 14px;
+  border: 1px solid var(--ink);
+  border-top: 0;
+  font-family: var(--serif);
+  line-height: 1.625;
+}
+.entry-body p {
+  margin: 0;
+}
+.entry-body .entry-meta {
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 200;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.entry-body .entry-more {
+  margin-top: 8px;
+}
+
 /* ---------- detail pages ---------- */
 
 .article {

@@ -1,24 +1,12 @@
 import type { ReactNode } from 'react';
 import { NAME, NAV } from '../content';
 import { Link } from '../router';
-import type { Route } from '../routes';
-
-/** Which nav item a page lives under. */
-const SECTION: Record<Route['page'], string | null> = {
-  home: '/',
-  experience: '/experience',
-  internship: '/experience',
-  school: '/experience',
-  projects: '/projects',
-  project: '/projects',
-  awards: '/awards',
-  missing: null,
-};
+import { section as sectionOf, type Route } from '../routes';
 
 type Props = { route: Route; children: ReactNode };
 
 export function Layout({ route, children }: Props) {
-  const section = SECTION[route.page];
+  const current = sectionOf(route);
   // the name is the page's heading only on the home page; every other page has its own h1
   const Name = route.page === 'home' ? 'h1' : 'p';
   return (
@@ -30,7 +18,11 @@ export function Layout({ route, children }: Props) {
           </Name>
           <nav className="nav" aria-label="Main">
             {NAV.map((item) => (
-              <Link key={item.to} to={item.to} aria-current={item.to === section ? 'page' : undefined}>
+              <Link
+                key={item.to}
+                to={item.to}
+                aria-current={item.to === (current === 'home' ? '/' : `/${current}`) ? 'page' : undefined}
+              >
                 {item.label}
               </Link>
             ))}

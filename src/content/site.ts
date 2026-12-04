@@ -14,29 +14,38 @@ export const REPO = 'https://github.com/emefendy/emilieefendy-site';
 /** The header nav, in order. */
 export const NAV: readonly { label: string; to: string }[] = [
   { label: 'home', to: '/' },
-  { label: 'experience', to: '/experience' },
+  { label: 'research', to: '/research' },
   { label: 'projects', to: '/projects' },
-  { label: 'awards', to: '/awards' },
+  { label: 'cv', to: '/cv' },
 ];
 
 /** The paragraphs in the box on the home page. */
 export const BIO: readonly Rich[] = [
   [
-    'Hi! I’m Emilie. I study computer science and physics at ',
-    { text: 'Harvard', to: '/education/harvard' },
-    ', with a concurrent master’s in CS. I love building things that real people use, mostly with local and global ',
-    { text: 'nonprofits', to: '/projects' },
+    'I study computer science and physics at ',
+    { text: 'Harvard', to: '/cv/harvard' },
+    ', with a concurrent S.M. in computer science. My focus is ',
+    { text: 'multi-agent systems', to: '/research' },
     '.',
   ],
   [
-    'I also love teaching! I lead weekly lectures for Harvard Tech for Social Good and hold office hours for Theoretical Physics.',
+    'Most recently, at QuEra, I designed and built a three-agent system for photonics R&D, with per-agent tool scopes, human-gated actions and skills tied to evals. Before that, I did research in ',
+    { text: 'Dr. Tirthak Patel’s lab', to: '/research/rice' },
+    ' at Rice and ',
+    { text: 'Dr. Veronica Catete’s lab', to: '/research/nc-state' },
+    ' at NC State.',
+  ],
+  [
+    'I also build software for ',
+    { text: 'nonprofits', to: '/projects' },
+    ' with Harvard Tech for Social Good, and I am a course assistant for Theoretical Physics.',
   ],
 ];
 
-/** "Things I’ve worked on" on the home page: a page on this site, then a few words. */
+/** "Selected work" on the home page: a page on this site, then a few words. */
 export const HIGHLIGHTS: readonly { label: string; to: string; note: string }[] = [
-  { label: 'CHW Central', to: '/projects/chw-central', note: 'AI search for 60,000+ health workers' },
-  { label: 'Computers 4 People', to: '/projects/computers-4-people', note: 'AI help for first-time users' },
-  { label: '412 Food Rescue', to: '/projects/412-food-rescue', note: 'its volunteer app in 3 languages' },
-  { label: 'QuEra', to: '/experience/quera', note: 'data pipelines and agents for photonics' },
+  { label: 'QuEra', to: '/research/quera', note: 'a human-gated three-agent system for photonics R&D' },
+  { label: 'Mercor', to: '/research/mercor', note: 'agent evaluation for frontier AI labs' },
+  { label: 'Patel lab, Rice', to: '/research/rice', note: 'Grover’s algorithm for k-SAT' },
+  { label: 'Catete lab, NC State', to: '/research/nc-state', note: 'NSF-funded computing education' },
 ];

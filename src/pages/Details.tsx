@@ -1,5 +1,14 @@
 import { Fragment } from 'react';
-import { INTERNSHIPS, PROJECTS, SCHOOLS, type Block, type Link as LinkT, type Media, type Slide } from '../content';
+import {
+  POSITIONS_IN_ORDER,
+  positionPath,
+  PROJECTS_IN_ORDER,
+  SCHOOLS,
+  type Block,
+  type Link as LinkT,
+  type Media,
+  type Slide,
+} from '../content';
 import { Article, Pager } from '../components/Article';
 import { SlideStrip } from '../components/SlideStrip';
 import { asset } from '../router';
@@ -12,9 +21,9 @@ function after<T>(list: readonly T[], i: number): T | undefined {
 }
 
 export function ProjectPage({ slug, onOpenSlides }: { slug: string; onOpenSlides: OpenSlides }) {
-  const i = PROJECTS.findIndex((p) => p.slug === slug);
-  const p = PROJECTS[i]!;
-  const next = after(PROJECTS, i);
+  const i = PROJECTS_IN_ORDER.findIndex((p) => p.slug === slug);
+  const p = PROJECTS_IN_ORDER[i]!;
+  const next = after(PROJECTS_IN_ORDER, i);
   return (
     <>
       <Article kicker={p.nonprofit ? `Nonprofit · ${p.tags}` : p.tags} title={p.title} subtitle={p.when} logo={p.logo}>
@@ -30,21 +39,21 @@ export function ProjectPage({ slug, onOpenSlides }: { slug: string; onOpenSlides
   );
 }
 
-export function InternshipPage({ slug, onOpenSlides }: { slug: string; onOpenSlides: OpenSlides }) {
-  const i = INTERNSHIPS.findIndex((j) => j.slug === slug);
-  const job = INTERNSHIPS[i]!;
-  const next = after(INTERNSHIPS, i);
+export function PositionPage({ slug, onOpenSlides }: { slug: string; onOpenSlides: OpenSlides }) {
+  const i = POSITIONS_IN_ORDER.findIndex((p) => p.slug === slug);
+  const job = POSITIONS_IN_ORDER[i]!;
+  const next = after(POSITIONS_IN_ORDER, i);
   const { show } = job;
   return (
     <>
-      <Article kicker={job.meta} title={job.org} subtitle={job.role}>
+      <Article kicker={job.meta} title={job.lab ?? job.org} subtitle={job.lab ? `${job.role}, ${job.org}` : job.role}>
         {job.desc.map((d) => (
           <p key={d}>{d}</p>
         ))}
         <p className="stack">{job.stack.join(' · ')}</p>
         {show && (
           <>
-            <p className="label">What I can share</p>
+            <p className="label">Materials</p>
             <p>{show.note}</p>
             {show.peek && <Peek slide={show.peek} onOpen={onOpenSlides} />}
             {show.decks?.map((deck) => (
@@ -54,28 +63,18 @@ export function InternshipPage({ slug, onOpenSlides }: { slug: string; onOpenSli
         )}
       </Article>
       <Pager
-        back={{ label: 'experience', to: '/experience' }}
-        next={next && { label: next.org, to: `/experience/${next.slug}` }}
+        back={{ label: 'research', to: '/research' }}
+        next={next && { label: next.lab ?? next.org, to: positionPath(next) }}
       />
     </>
   );
 }
 
 export function SchoolPage({ slug }: { slug: string }) {
-  const i = SCHOOLS.findIndex((s) => s.slug === slug);
-  const school = SCHOOLS[i]!;
-  const next = after(SCHOOLS, i);
+  const school = SCHOOLS.find((s) => s.slug === slug)!;
   return (
     <>
       <Article kicker={school.place} title={school.name} subtitle={school.degree}>
-        {school.press && (
-          <p>
-            <a className="u" href={school.press.href} target="_blank" rel="noopener">
-              {school.press.label}
-            </a>
-            . {school.press.note}
-          </p>
-        )}
         <p className="label">Coursework</p>
         <ul className="bullets">
           {school.courses.map((c) => (
@@ -96,10 +95,7 @@ export function SchoolPage({ slug }: { slug: string }) {
           </>
         )}
       </Article>
-      <Pager
-        back={{ label: 'experience', to: '/experience' }}
-        next={next && { label: next.name, to: `/education/${next.slug}` }}
-      />
+      <Pager back={{ label: 'cv', to: '/cv' }} />
     </>
   );
 }

@@ -1,58 +1,110 @@
-import { INTERNSHIPS, PROGRAMS, PROJECTS, RECOGNITION, SCHOOLS, SOCIALS, type Project } from '../content';
-import { Box, Row } from '../components/Box';
+import {
+  AREAS,
+  HONORS,
+  LEADERSHIP,
+  POSITIONS,
+  positionPath,
+  PROGRAMS,
+  PROJECT_GROUPS,
+  PROJECTS,
+  SCHOOLS,
+  SELECTED_COURSES,
+  SOCIALS,
+  TEACHING,
+  type Position,
+} from '../content';
+import { Box, Entry, Row } from '../components/Box';
 import { years } from '../routes';
 
-/** "Senior SWE · RAG · WordPress" → "senior swe" */
-const role = (p: Project) => (p.tags.split(' · ')[0] ?? '').toLowerCase();
+/** "Quantum Applications Student Researcher · Rice University Quantum Initiative" for lab work, else role and city. */
+const roleLine = (p: Position) => (p.lab ? `${p.role} · ${p.org}` : `${p.role} · ${p.meta.split(' · ')[0] ?? ''}`);
 
-export function Experience() {
+export function Research() {
   return (
     <>
-      <h1 className="sr-only">Experience</h1>
-      <Box title="Internships" more={{ label: 'linkedin', href: SOCIALS.linkedin }}>
-        {INTERNSHIPS.map((job) => (
-          <Row key={job.slug} to={`/experience/${job.slug}`} lead={years(job.meta)} title={job.org} sub={job.role} />
-        ))}
-      </Box>
-      <Box title="Education" delay={80}>
-        {SCHOOLS.map((school) => (
-          <Row key={school.slug} to={`/education/${school.slug}`} title={school.name} sub={school.degree} />
-        ))}
-      </Box>
+      <h1 className="sr-only">Research</h1>
+      {AREAS.map((area, a) => (
+        <section key={area.id} className="area">
+          <h2 className="area-title enter">{area.title}</h2>
+          {POSITIONS.filter((p) => p.area === area.id).map((p, i) => (
+            <Entry
+              key={p.slug}
+              title={p.lab ?? p.org}
+              when={years(p.meta)}
+              meta={roleLine(p)}
+              to={positionPath(p)}
+              delay={(a * 2 + i) * 60}
+            >
+              <p>{p.summary}</p>
+            </Entry>
+          ))}
+        </section>
+      ))}
     </>
   );
 }
 
 export function Projects() {
-  const nonprofits = PROJECTS.filter((p) => p.nonprofit);
-  const others = PROJECTS.filter((p) => !p.nonprofit);
   return (
     <>
       <h1 className="sr-only">Projects</h1>
-      <Box title="Nonprofit work" more={{ label: 'github', href: SOCIALS.github }}>
-        {nonprofits.map((p) => (
-          <Row key={p.slug} to={`/projects/${p.slug}`} title={p.title} note={role(p)} />
-        ))}
-      </Box>
-      <Box title="Other projects" delay={80}>
-        {others.map((p) => (
-          <Row key={p.slug} to={`/projects/${p.slug}`} title={p.title} note={role(p)} />
-        ))}
-      </Box>
+      {PROJECT_GROUPS.map((group, i) => (
+        <Box
+          key={group.id}
+          title={group.title}
+          more={i === 0 ? { label: 'github', href: SOCIALS.github } : undefined}
+          delay={i * 60}
+        >
+          {PROJECTS.filter((p) => p.group === group.id).map((p) => (
+            <Row key={p.slug} to={`/projects/${p.slug}`} title={p.title} note={p.tags.split(' · ')[0]} />
+          ))}
+        </Box>
+      ))}
     </>
   );
 }
 
-export function Awards() {
+export function Cv() {
   return (
     <>
-      <h1 className="sr-only">Awards</h1>
-      <Box title="Recognition">
-        {RECOGNITION.map((r) => (
-          <Row key={r.title} title={r.title} sub={r.sub} />
+      <h1 className="sr-only">CV</h1>
+      <Box title="Education" more={{ label: 'linkedin', href: SOCIALS.linkedin }}>
+        {SCHOOLS.map((s) => (
+          <Row key={s.slug} to={`/cv/${s.slug}`} title={s.name} sub={s.degree} />
         ))}
       </Box>
-      <Box title="Programs" delay={80}>
+      <Box title="Research & experience" delay={60}>
+        {POSITIONS.map((p) => (
+          <Row
+            key={p.slug}
+            to={positionPath(p)}
+            lead={years(p.meta)}
+            title={p.lab ? `${p.lab}, ${p.org}` : p.org}
+            sub={p.role}
+          />
+        ))}
+      </Box>
+      <Box title="Teaching" delay={120}>
+        {TEACHING.map((t) => (
+          <Row key={t.title} title={t.title} sub={t.sub} />
+        ))}
+      </Box>
+      <Box title="Selected coursework" delay={180}>
+        {SELECTED_COURSES.map((c) => (
+          <Row key={c} title={c} />
+        ))}
+      </Box>
+      <Box title="Leadership" delay={240}>
+        {LEADERSHIP.map((l) => (
+          <Row key={l.title} title={l.title} sub={l.sub} />
+        ))}
+      </Box>
+      <Box title="Honors" delay={300}>
+        {HONORS.map((h) => (
+          <Row key={h.title} title={h.title} sub={h.sub} />
+        ))}
+      </Box>
+      <Box title="Programs" delay={360}>
         {PROGRAMS.map((title) => (
           <Row key={title} title={title} />
         ))}

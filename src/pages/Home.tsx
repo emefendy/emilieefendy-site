@@ -17,7 +17,7 @@ export function Home() {
         ))}
 
         <div className="worked">
-          <p>Things I’ve worked on:</p>
+          <p>Selected work:</p>
           <ul>
             {HIGHLIGHTS.map((h) => (
               <li key={h.to}>

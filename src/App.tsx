@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Layout } from './components/Layout';
 import { Lightbox, type LightboxState } from './components/Lightbox';
-import { INTERNSHIPS, PROJECTS, SCHOOLS, type Slide } from './content';
-import { Awards, Experience, Projects } from './pages/Lists';
+import { POSITIONS, PROJECTS, SCHOOLS, type Slide } from './content';
+import { Cv, Projects, Research } from './pages/Lists';
 import { Home } from './pages/Home';
-import { InternshipPage, Missing, ProjectPage, SchoolPage } from './pages/Details';
+import { Missing, PositionPage, ProjectPage, SchoolPage } from './pages/Details';
 import { usePath } from './router';
 import { match, type Route } from './routes';
 
@@ -14,14 +14,16 @@ function title(route: Route): string {
   switch (route.page) {
     case 'home':
       return SITE;
-    case 'experience':
-      return `Experience · ${SITE}`;
+    case 'research':
+      return `Research · ${SITE}`;
     case 'projects':
       return `Projects · ${SITE}`;
-    case 'awards':
-      return `Awards · ${SITE}`;
-    case 'internship':
-      return `${INTERNSHIPS.find((j) => j.slug === route.slug)?.org ?? 'Experience'} · ${SITE}`;
+    case 'cv':
+      return `CV · ${SITE}`;
+    case 'position': {
+      const p = POSITIONS.find((x) => x.slug === route.slug);
+      return `${p?.lab ?? p?.org ?? 'Research'} · ${SITE}`;
+    }
     case 'school':
       return `${SCHOOLS.find((s) => s.slug === route.slug)?.name ?? 'Education'} · ${SITE}`;
     case 'project':
@@ -46,10 +48,10 @@ export function App() {
       {/* keyed by path so the entrance animation plays again on every page */}
       <main key={path} className="content">
         {route.page === 'home' && <Home />}
-        {route.page === 'experience' && <Experience />}
+        {route.page === 'research' && <Research />}
         {route.page === 'projects' && <Projects />}
-        {route.page === 'awards' && <Awards />}
-        {route.page === 'internship' && <InternshipPage slug={route.slug} onOpenSlides={openSlides} />}
+        {route.page === 'cv' && <Cv />}
+        {route.page === 'position' && <PositionPage slug={route.slug} onOpenSlides={openSlides} />}
         {route.page === 'school' && <SchoolPage slug={route.slug} />}
         {route.page === 'project' && <ProjectPage slug={route.slug} onOpenSlides={openSlides} />}
         {route.page === 'missing' && <Missing />}

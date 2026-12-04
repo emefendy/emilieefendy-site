@@ -7,13 +7,21 @@ export type Deck = { label: string; slides: Slide[] };
 /** Text with links in it: plain strings, internal links (`to`) and external links (`href`). */
 export type Rich = readonly (string | { text: string; to: string } | { text: string; href: string })[];
 
-export type Internship = {
-  /** its page is /experience/<slug> */
+/** Which box a position sits in on the research page. */
+export type Area = 'agents' | 'lab';
+
+export type Position = {
+  /** its page is /research/<slug> */
   slug: string;
+  area: Area;
   org: string;
+  /** the faculty lab, for lab research */
+  lab?: string;
   role: string;
-  /** "City, ST · Mon YYYY – Mon YYYY", optionally followed by more " · " parts */
+  /** "City, ST · Mon YYYY – Mon YYYY" */
   meta: string;
+  /** two or three sentences for the research page */
+  summary: string;
   desc: string[];
   stack: string[];
   show?: { note: string; peek?: Slide; decks?: Deck[] };
@@ -25,9 +33,12 @@ export type Media =
 
 export type Block = { kind: 'p'; text: string } | { kind: 'list'; items: string[] };
 
+export type ProjectGroup = 'software' | 'design' | 'outreach';
+
 export type Project = {
   /** its page is /projects/<slug> */
   slug: string;
+  group: ProjectGroup;
   title: string;
   /** role first, then a few keywords */
   tags: string;

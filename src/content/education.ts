@@ -1,20 +1,18 @@
-import type { Link } from './types';
-
 export type Org = { name: string; role?: string };
 
 const HARVARD_COURSES = [
-  'Theoretical Physics (Teaching Assistant)',
-  'Systems Programming & Machine Organization',
+  'AI Agents & Multi-Agent Systems',
   'Reinforcement Learning',
   'Machine Learning (MIT)',
+  'Game Theory for Social Behavior',
+  'Systems Programming & Machine Organization',
   'Data Structures & Algorithms',
   'Algorithms & Limitations',
-  'AI Agents & Multi-Agent Systems',
-  'Quantum Mechanics',
-  'Proof-based Linear Algebra & Vector Calculus',
   'Probability',
   'Statistical Inference',
-  'Game Theory for Social Behavior',
+  'Proof-based Linear Algebra & Vector Calculus',
+  'Quantum Mechanics',
+  'Theoretical Physics (Course Assistant)',
   'Evolving Morality: From Primordial Soup to Superintelligent Machines',
 ];
 
@@ -27,25 +25,14 @@ const HARVARD_ORGS: readonly Org[] = [
   { name: 'Harvard Women in Entrepreneurship' },
 ];
 
-const HS_COURSES = [
-  'Modern Physics',
-  'Multivariable Calculus',
-  'Organic Chemistry',
-  'AP Computer Science A',
-  'AP Physics 1, 2 & C',
-  'AP Statistics',
-  'AP Calculus BC',
-];
-
 export type School = {
-  /** its page is /education/<slug> */
+  /** its page is /cv/<slug> */
   slug: string;
   name: string;
   degree: string;
   place: string;
   courses: readonly string[];
   orgs?: readonly Org[];
-  press?: Link & { note: string };
 };
 
 export const HARVARD: School = {
@@ -57,17 +44,4 @@ export const HARVARD: School = {
   orgs: HARVARD_ORGS,
 };
 
-export const HIGH_SCHOOL: School = {
-  slug: 'clements',
-  name: 'William P. Clements High School',
-  degree: 'Salutatorian · 2/676 · 17 APs',
-  place: 'Sugar Land, TX',
-  courses: HS_COURSES,
-  press: {
-    label: 'Emilie Efendy: Driven by Wonder',
-    href: 'https://chsroundup.com/21825/features/driven-by-wonder/',
-    note: 'Featured in The RoundUp. Awarded Best of SNO (top 10% of student journalism submissions nationwide).',
-  },
-};
-
-export const SCHOOLS: readonly School[] = [HARVARD, HIGH_SCHOOL];
+export const SCHOOLS: readonly School[] = [HARVARD];
