@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { Slide } from '../content';
+import { asset } from '../router';
 
 export type LightboxState = { slides: Slide[]; index: number } | null;
 
@@ -21,7 +22,7 @@ export function Lightbox({ state, onChange }: Props) {
     const n = state.slides.length;
     for (const k of [1, -1]) {
       const s = state.slides[(state.index + k + n) % n];
-      if (s) new Image().src = s.full;
+      if (s) new Image().src = asset(s.full);
     }
   }, [state]);
 
@@ -51,7 +52,7 @@ export function Lightbox({ state, onChange }: Props) {
     >
       {slide && (
         <figure>
-          <img src={slide.full} alt={slide.label} />
+          <img src={asset(slide.full)} alt={slide.label} />
           <figcaption>{slide.caption}</figcaption>
           <div className="lb-bar">
             <button type="button" onClick={() => step(-1)}>

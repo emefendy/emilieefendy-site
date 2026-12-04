@@ -3,6 +3,7 @@ import type { Internship } from './types';
 
 export const INTERNSHIPS: readonly Internship[] = [
   {
+    slug: 'quera',
     org: 'QuEra Quantum Computing',
     role: 'Data Engineering Intern',
     meta: 'Cambridge, MA · Jun 2026 – Aug 2026',
@@ -43,6 +44,7 @@ export const INTERNSHIPS: readonly Internship[] = [
     },
   },
   {
+    slug: 'mercor',
     org: 'Mercor',
     role: 'Project Manager',
     meta: 'San Francisco, CA · May 2026 – Jun 2026',
@@ -53,6 +55,7 @@ export const INTERNSHIPS: readonly Internship[] = [
     stack: ['Evals', 'Operations', 'JavaScript', 'Supabase', 'Cloudflare Pages'],
   },
   {
+    slug: 'nc-state',
     org: 'NC State Department of Computer Science',
     role: 'Software Engineering Intern',
     meta: 'Raleigh, NC · Jun 2023 – Aug 2023',
@@ -63,6 +66,7 @@ export const INTERNSHIPS: readonly Internship[] = [
     stack: ['Python', 'Education', 'User research'],
   },
   {
+    slug: 'rice',
     org: 'Rice University Quantum Initiative',
     role: 'Quantum Applications Student Researcher',
     meta: 'Houston, TX · Jan 2023 – Aug 2025 · with Dr. Tirthak Patel',

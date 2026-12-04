@@ -16,7 +16,6 @@ export const PROJECTS: readonly Project[] = [
     title: 'Central Healthcare Workers',
     nonprofit: true,
     logo: { src: 'logos/chw-central.png', alt: 'CHW Central logo' },
-    keywords: 'rag semantic search wordpress php openai embeddings chatbot',
     body: [
       {
         kind: 'p',
@@ -45,7 +44,6 @@ export const PROJECTS: readonly Project[] = [
     title: 'Computers 4 People',
     nonprofit: true,
     logo: { src: 'logos/computers-4-people.png', alt: 'Computers 4 People logo' },
-    keywords: 'granson electron next react computer use voice i18n',
     body: [
       {
         kind: 'p',
@@ -72,7 +70,6 @@ export const PROJECTS: readonly Project[] = [
     title: '412 Food Rescue',
     nonprofit: true,
     logo: { src: 'logos/412-food-rescue.png', alt: '412 Food Rescue logo' },
-    keywords: 'angular ngx-translate i18n translation hero app',
     body: [
       {
         kind: 'p',
@@ -98,7 +95,6 @@ export const PROJECTS: readonly Project[] = [
     nonprofit: true,
     logo: { src: 'logos/steel-city-codes.png', alt: 'Steel City Codes logo' },
     when: 'Houston Director · Executive Director of Special Events',
-    keywords: 'hackathon houston director camps',
     body: [
       {
         kind: 'list',
@@ -129,7 +125,6 @@ export const PROJECTS: readonly Project[] = [
     title: 'Alex’s Lemonade Stand Foundation',
     nonprofit: true,
     logo: { src: 'logos/alsf.png', alt: 'Alex’s Lemonade Stand Foundation logo' },
-    keywords: 'figma ux design lemonade days app',
     body: [
       {
         kind: 'p',
@@ -170,7 +165,6 @@ export const PROJECTS: readonly Project[] = [
     tags: 'Project Lead · UX · iOS',
     title: 'First Racquet',
     nonprofit: true,
-    keywords: 'tennis ios app ux design angola',
     body: [
       {
         kind: 'p',
@@ -205,7 +199,6 @@ export const PROJECTS: readonly Project[] = [
     tags: 'Researcher · Physics · Global finalist',
     title: 'Breakthrough Junior Challenge',
     when: 'Global Physics Finalist, 1 of 5 ($400K grand prize)',
-    keywords: 'physics higgs video science communication finalist',
     body: [
       {
         kind: 'p',
@@ -232,7 +225,6 @@ export const PROJECTS: readonly Project[] = [
     tags: 'iOS Developer · SwiftUI · Pitch',
     title: 'For Evergreen',
     when: 'Pitched @ Technovation Houston · 2024',
-    keywords: 'swiftui ios climate carbon gpt pitch',
     body: [
       {
         kind: 'p',
@@ -257,7 +249,6 @@ export const PROJECTS: readonly Project[] = [
     tags: 'Executive Director of Programming · Conference',
     title: 'Harvard WECode x Build@HUB Vietnam',
     when: 'Director of Programming · Harvard WECode',
-    keywords: 'conference women in tech panel vietnam',
     body: [
       {
         kind: 'p',

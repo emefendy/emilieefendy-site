@@ -2,7 +2,8 @@
 
 My personal site. React + TypeScript, built with Vite, deployed to GitHub Pages.
 
-Press <kbd>⌘K</kbd> (or <kbd>Ctrl K</kbd>, or <kbd>/</kbd>) anywhere on the site.
+This is the `minimal` branch: a quiet, typographic layout (a white sheet on dotted paper,
+a mono nav, and serif text in black-ruled boxes). The pixel-art campus lives on `main`.
 
 ```sh
 npm install
@@ -15,34 +16,22 @@ npm run build    # → dist/
 ## Where things are
 
 - `src/content/` – everything the site says, as typed data. Edit this, not the components.
-- `src/components/Scene.tsx` – the panel inside each building; the four sections are in
-  `components/sections/`. The open building lives in the URL hash (`useSceneRoute`), so
-  Back walks you out.
-- `src/campus/` – the animated campus. `world.ts` is the simulation (plain TS, tested),
-  `render.ts` draws it to a canvas, `useCampus.ts` wires up loading, input and the frame loop,
-  and `framing.ts` works out the camera zoom onto a building.
-- `src/me/` – pixel me: the sprite, the first-visit dialog and the Ask me bubble.
-- `src/palette/` – the ⌘K command palette. No library; ranking is in `search.ts` and the
-  fuzzy matcher is `src/lib/fuzzy.ts`.
+  The home page's bio, highlights and nav are in `site.ts`.
+- `src/pages/` – `Home`, the three list pages (`Lists.tsx`: experience, projects, awards) and
+  the detail pages (`Details.tsx`: one per project, internship and school).
+- `src/components/` – the header (`Layout`), titled list boxes (`Box`, `Row`), the detail page
+  frame (`Article`, `Pager`), slide strips and the slide viewer.
+- `src/routes.ts` – which path shows which page (tested). `src/router.tsx` – links and history.
 - `public/` – images, slide decks, `CNAME`.
 
+Every page has a real URL (`/projects/alsf`). GitHub Pages has no rewrites, so the build
+writes a copy of `index.html` at each page's path, plus a `404.html` (see `vite.config.ts`).
+Build with `VITE_HASH_ROUTER=1` to get `#/projects/alsf` URLs instead, for a host that
+serves a single file.
+
 Pushing to `main` lints, tests, builds and deploys (`.github/workflows/deploy.yml`).
-
-## The campus
-
-The whole page is a pixel-art campus with people, birds, smoke, leaves and a boat
-moving on top. The art itself was generated, then normalised:
-
-```sh
-python3 tools/build_sprites.py   # art/campus-art/ -> public/campus/
-```
-
-That keys out the green, slices each sheet into frames, shrinks everything
-onto one shared pixel grid and palette, and writes `campus.json`. Replace a
-file in `art/campus-art/` and rerun it. Paths, chimneys and lamps are traced
-in `src/campus/map.ts`; the walking rules are in `walk.ts` (tested).
+Pushing this branch doesn't deploy anything.
 
 ## Fonts
 
-Self-hosted in `public/fonts/`: Overused Grotesk (SIL OFL) and Departure Mono
-(MIT), licences alongside. IBM Plex Mono comes from `@fontsource`.
+Azeret Mono and Libre Baskerville (both SIL OFL), from `@fontsource`.

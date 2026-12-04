@@ -1,4 +1,6 @@
-import type { Faq, SceneId } from './types';
+import type { Rich } from './types';
+
+export const NAME = 'emilie efendy';
 
 export const EMAIL = 'eefendy@college.harvard.edu';
 
@@ -9,64 +11,32 @@ export const SOCIALS = {
 
 export const REPO = 'https://github.com/emefendy/emilieefendy-site';
 
-/** One per building, in the order the campus tags are numbered. */
-export const SCENES: readonly { id: SceneId; label: string }[] = [
-  { id: 'education', label: 'Education' },
-  { id: 'internships', label: 'Internships' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'awards', label: 'Awards' },
+/** The header nav, in order. */
+export const NAV: readonly { label: string; to: string }[] = [
+  { label: 'home', to: '/' },
+  { label: 'experience', to: '/experience' },
+  { label: 'projects', to: '/projects' },
+  { label: 'awards', to: '/awards' },
 ];
 
-/** The dialog boxes on a first visit, one per Next. */
-export const INTRO: readonly string[] = [
-  'Hi there! I’m Emilie, a Harvard student studying computer science and physics, with a concurrent master’s in CS.',
-  'A little bit about me: I’m super passionate about building projects that get used by real people, and I’ve had the chance to do that by partnering with both local and global nonprofits. I also love teaching! I lead weekly two-hour lectures for Harvard Tech for Social Good on topics like Git and React, and I host office hours as a course assistant for Theoretical Physics.',
-  'I hope you enjoy exploring my site! I’ll be around if you have any questions.',
+/** The paragraphs in the box on the home page. */
+export const BIO: readonly Rich[] = [
+  [
+    'Hi! I’m Emilie. I study computer science and physics at ',
+    { text: 'Harvard', to: '/education/harvard' },
+    ', with a concurrent master’s in CS. I love building things that real people use, mostly with local and global ',
+    { text: 'nonprofits', to: '/projects' },
+    '.',
+  ],
+  [
+    'I also love teaching! I lead weekly lectures for Harvard Tech for Social Good and hold office hours for Theoretical Physics.',
+  ],
 ];
 
-export const FAQ: readonly Faq[] = [
-  {
-    q: 'What do you study?',
-    a: 'Computer science and physics at Harvard, with a concurrent master’s in CS. Some of my favorite classes: Theoretical Physics (I hold office hours and help with grading), Machine Learning, Systems Programming, and Evolving Morality: From Primordial Soup to Superintelligent Machines!',
-    go: 'education',
-  },
-  {
-    q: 'What have you built/worked on?',
-    a: [
-      '0 → 1 projects, used by thousands of users worldwide:',
-      '• CHW Central: AI search + chatbot for 60,000+ health workers',
-      '• Computers 4 People: an AI helper for first-time computer users',
-      '• 412 Food Rescue: its app in Spanish and French for volunteers',
-      '• Steel City Codes: led 16 chapters, 400+ students',
-    ].join('\n'),
-    go: 'projects',
-  },
-  {
-    q: 'Where have you worked?',
-    a: 'Most recently QuEra Quantum Computing, building a data pipeline and training agents against custom evals. Before that Mercor, NC State and Rice’s quantum initiative.',
-    go: 'internships',
-  },
-  {
-    q: 'What organizations are you involved with?',
-    a: [
-      'At Harvard:',
-      '• Harvard Tech for Social Good: I lead two cohorts and teach weekly lectures',
-      '• HackHarvard: finance & corporate relations',
-      '• Society of Physics Students, Innovation Labs, and Women in Entrepreneurship',
-    ].join('\n'),
-    go: 'education',
-  },
-  {
-    q: 'What do you do for fun?',
-    a: 'I love to run, and I’m currently training for a half marathon! I also love experimenting in the dining hall to see what new recipes I can come up with. I’ve also won some state and national competitions for cello.',
-    go: 'awards',
-  },
-  {
-    q: 'How can I reach you?',
-    a: 'You can reach me through email: eefendy@college.harvard.edu. LinkedIn works too!',
-    links: [
-      { label: 'Email', href: 'mailto:eefendy@college.harvard.edu' },
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/emilie-efendy-587153243/' },
-    ],
-  },
+/** "Things I’ve worked on" on the home page: a page on this site, then a few words. */
+export const HIGHLIGHTS: readonly { label: string; to: string; note: string }[] = [
+  { label: 'CHW Central', to: '/projects/chw-central', note: 'AI search for 60,000+ health workers' },
+  { label: 'Computers 4 People', to: '/projects/computers-4-people', note: 'AI help for first-time users' },
+  { label: '412 Food Rescue', to: '/projects/412-food-rescue', note: 'its volunteer app in 3 languages' },
+  { label: 'QuEra', to: '/experience/quera', note: 'data pipelines and agents for photonics' },
 ];

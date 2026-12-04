@@ -1,6 +1,6 @@
 import type { Link } from './types';
 
-type Org = { name: string; role?: string };
+export type Org = { name: string; role?: string };
 
 const HARVARD_COURSES = [
   'Theoretical Physics (Teaching Assistant)',
@@ -37,7 +37,9 @@ const HS_COURSES = [
   'AP Calculus BC',
 ];
 
-type School = {
+export type School = {
+  /** its page is /education/<slug> */
+  slug: string;
   name: string;
   degree: string;
   place: string;
@@ -47,6 +49,7 @@ type School = {
 };
 
 export const HARVARD: School = {
+  slug: 'harvard',
   name: 'Harvard University',
   degree: 'A.B. in Computer Science & Physics, concurrent S.M. in Computer Science',
   place: 'Cambridge, MA',
@@ -55,6 +58,7 @@ export const HARVARD: School = {
 };
 
 export const HIGH_SCHOOL: School = {
+  slug: 'clements',
   name: 'William P. Clements High School',
   degree: 'Salutatorian · 2/676 · 17 APs',
   place: 'Sugar Land, TX',
@@ -65,3 +69,5 @@ export const HIGH_SCHOOL: School = {
     note: 'Featured in The RoundUp. Awarded Best of SNO (top 10% of student journalism submissions nationwide).',
   },
 };
+
+export const SCHOOLS: readonly School[] = [HARVARD, HIGH_SCHOOL];

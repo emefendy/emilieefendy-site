@@ -1,5 +1,6 @@
 import type { Deck, Slide } from '../content';
 import { cx } from '../lib/cx';
+import { asset } from '../router';
 
 type Props = {
   deck: Deck;
@@ -20,7 +21,7 @@ export function SlideStrip({ deck, layout, onOpen }: Props) {
             aria-label={`Open ${slide.label}`}
             onClick={() => onOpen(deck.slides, i)}
           >
-            <img src={slide.thumb} alt="" loading="lazy" />
+            <img src={asset(slide.thumb)} alt="" loading="lazy" />
           </button>
         ))}
       </div>

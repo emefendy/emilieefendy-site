@@ -1,12 +1,15 @@
-export type SceneId = 'education' | 'internships' | 'projects' | 'awards';
-
 export type Link = { label: string; href: string };
 
 export type Slide = { full: string; thumb: string; caption: string; label: string };
 
 export type Deck = { label: string; slides: Slide[] };
 
+/** Text with links in it: plain strings, internal links (`to`) and external links (`href`). */
+export type Rich = readonly (string | { text: string; to: string } | { text: string; href: string })[];
+
 export type Internship = {
+  /** its page is /experience/<slug> */
+  slug: string;
   org: string;
   role: string;
   /** "City, ST · Mon YYYY – Mon YYYY", optionally followed by more " · " parts */
@@ -23,9 +26,10 @@ export type Media =
 export type Block = { kind: 'p'; text: string } | { kind: 'list'; items: string[] };
 
 export type Project = {
+  /** its page is /projects/<slug> */
   slug: string;
   title: string;
-  /** role first, then a few keywords for the list row */
+  /** role first, then a few keywords */
   tags: string;
   nonprofit?: boolean;
   logo?: { src: string; alt: string };
@@ -33,14 +37,4 @@ export type Project = {
   body: Block[];
   media?: Media;
   links: Link[];
-  /** extra words the command palette matches on */
-  keywords?: string;
-};
-
-export type Faq = {
-  q: string;
-  a: string;
-  /** the building the answer points to */
-  go?: SceneId;
-  links?: Link[];
 };
