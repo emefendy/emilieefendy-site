@@ -65,5 +65,6 @@ export function years(meta: string): string {
   const first = found[0];
   const last = found[found.length - 1];
   if (!first || !last) return '';
+  if (/present/i.test(meta)) return `${first}–now`;
   return first === last ? first : `${first}–${last.slice(2)}`;
 }

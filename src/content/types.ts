@@ -8,25 +8,22 @@ export type Deck = { label: string; slides: Slide[] };
 export type Rich = readonly (string | { text: string; to: string } | { text: string; href: string })[];
 
 /** Which box a position sits in on the research page. */
-export type Area = 'agents' | 'lab';
+export type Area = 'agents' | 'earlier';
 
 export type Position = {
-  /** its page is /research/<slug> */
+  /** its card is at /research/<slug> */
   slug: string;
   area: Area;
-  org: string;
-  /** the lab, for lab research */
-  lab?: string;
-  /** the faculty member the lab work was with */
-  pi?: string;
+  /** the lab or company, the card's title */
+  title: string;
+  /** the institution a lab belongs to */
+  org?: string;
   role: string;
-  /** "City, ST · Mon YYYY – Mon YYYY" */
-  meta: string;
-  /** two or three sentences for the research page */
-  summary: string;
-  desc: string[];
-  stack: string[];
-  show?: { note: string; peek?: Slide; decks?: Deck[] };
+  place: string;
+  /** "Mon YYYY – Mon YYYY" or "Mon YYYY – Present" */
+  dates: string;
+  /** as on the resume */
+  bullets: string[];
 };
 
 export type Media =

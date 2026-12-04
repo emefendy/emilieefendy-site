@@ -1,111 +1,78 @@
-import { deck } from './deck';
 import type { Area, Position } from './types';
 
-/** Most recent first within each area. */
+/** Most recent first, as on the resume. */
 export const POSITIONS: readonly Position[] = [
+  {
+    slug: 'du-lab',
+    area: 'agents',
+    title: 'Du Lab',
+    org: 'Harvard Kempner AI Institute',
+    role: 'Multi-Agent Intelligence Researcher',
+    place: 'Cambridge, MA',
+    dates: 'Oct 2026 – Present',
+    bullets: [
+      'Researching how multi-agent debate and prompting strategies such as verification, self-consistency, and scratchpads can improve agent few-shot learning; “Economy of Minds” Multi-Agent Intelligence',
+    ],
+  },
   {
     slug: 'quera',
     area: 'agents',
-    org: 'QuEra Quantum Computing',
-    role: 'Data Engineering Intern',
-    meta: 'Cambridge, MA · Jun 2026 – Aug 2026',
-    summary:
-      'Designed and built a three-agent system for an integrated photonics R&D platform. Each agent works within its own tool allowlist over a shared data catalog and knowledge graph; agents read broadly but can only propose changes, which a person applies or declines. Skills are versioned in git, synced to the deployed agents, and linked to the evals that test them.',
-    desc: [
-      'Designed and built a three-agent system on QuEra’s photonics data platform. Alice handles data quality and proposes database fixes, Rob handles analysis and plotting, and Raphael proposes FDTD simulation runs. Each agent has its own tool allowlist; all three share read-only SQL access to the catalog and traversal of a knowledge graph.',
-      'Agents read the catalog, data blobs, history and knowledge graph freely, but every mutation (a SQL fix, a simulation run, a code change, a blob write) is staged as a proposal. The interface shows its scope (row counts, IDs or cost estimate) before a person applies or declines it, and both outcomes are written to history.',
-      'Skills live in git as SKILL.md files. A hash diff re-uploads any skill that changes, so a merged pull request updates production agent behavior within about 60 seconds. Each skill is linked to its eval cases and verifiers, and every agent trajectory is recorded. Proposed next steps: a deterministic verifier layer and held-in / held-out eval splits with baseline scores.',
-      'Built the platform underneath: an end-to-end Python pipeline that ingests heterogeneous testbed data into a Postgres catalog queryable with SQL, with a dashboard and GDS viewer deployed on a Linux VM. Presented the work to company leadership.',
-      'Contributed to the Anthropic × QuEra pilot of a then-unreleased package for research agents.',
+    title: 'QuEra Computing',
+    role: 'Photonics Research Intern',
+    place: 'Cambridge, MA',
+    dates: 'Jun 2026 – Aug 2026',
+    bullets: [
+      'Worked with Anthropic to beta test new Model Hardware Standard (unreleased to public) in our lab, for autonomous agentic research; built multiphysics data pipeline for agents to auto-ingest and clean data',
+      'Developed harness around 3 specialized, self-improving agents (data, analysis, simulation) through skills logging, validation benchmarks, and knowledge graphs, with held-out evals to prevent regression',
     ],
-    stack: ['Multi-agent systems', 'Evals', 'Knowledge graphs', 'Python', 'Postgres'],
-    show: {
-      note: 'The code is proprietary. Below are my final presentation, a view of the platform’s data tab, and the slides from an internal workshop I gave for QuEra researchers on agents, harnesses and multi-agent architectures.',
-      peek: {
-        full: 'previews/quera-platform.jpg',
-        thumb: 'previews/quera-platform-t.jpg',
-        caption: 'Photonics Data Manager · data tab',
-        label: 'The Photonics Data Manager, showing its data tab',
-      },
-      decks: [
-        {
-          label: 'Final presentation · 35 slides',
-          slides: deck(
-            'quera',
-            35,
-            (i) => `QuEra Integrated Photonics Platform · ${i} of 35`,
-            (i) => `QuEra final presentation slide ${i} of 35`,
-          ),
-        },
-        {
-          label: 'Workshop: agents, harnesses and multi-agent architectures · 25 slides',
-          slides: deck(
-            'ai-workshop',
-            25,
-            (i) => `The Big Things in AI Right Now · ${i} of 25`,
-            (i) => `AI workshop slide ${i} of 25`,
-          ),
-        },
-      ],
-    },
   },
   {
     slug: 'mercor',
     area: 'agents',
-    org: 'Mercor',
-    role: 'Project Manager',
-    meta: 'San Francisco, CA · May 2026 – Jun 2026',
-    summary:
-      'Worked on agent evaluation for frontier AI lab clients: coordinated 100+ domain experts, trained them in eval design and trajectory analysis, and helped build a simulated enterprise environment in which AI agents operate.',
-    desc: [
-      'Coordinated 100+ domain experts and ran internal trainings on eval design and trajectory analysis, raising the share of submissions that met frontier AI lab clients’ benchmarks from 41% to 85%.',
-      'Worked with the data team to build and debug a simulated enterprise environment: a full company’s workflow, recreated as a realistic setting for AI agents.',
+    title: 'Mercor',
+    role: 'Project Management & Data Intern',
+    place: 'San Francisco, CA',
+    dates: 'Apr 2026 – Jun 2026',
+    bullets: [
+      'Engineered Python testing infrastructure to automate benchmark validation, track regressions across agent versions, and generate reproducible failure reports to improve debugging and test reliability',
+      'Coordinated 100+ domain experts worldwide to analyze execution traces and refine evaluation criteria',
     ],
-    stack: ['Agent evaluation', 'Trajectory analysis', 'JavaScript', 'Supabase', 'Cloudflare Pages'],
   },
   {
     slug: 'rice',
-    area: 'lab',
+    area: 'earlier',
+    title: 'PTL Lab',
     org: 'Rice University Quantum Computing Initiative',
-    lab: 'PTL Lab',
-    pi: 'Dr. Tirthak Patel',
-    role: 'Quantum Applications Student Researcher',
-    meta: 'Houston, TX · Jan 2023 – Aug 2025',
-    summary:
-      'Proposed and led a lab team studying applications of Grover’s algorithm to k-SAT problems. Also contributed to QCAiEd, a multidisciplinary project with Rice’s Education Department funded by a Rice Undergraduate Scholars Program grant.',
-    desc: [
-      'Researched quantum applications in the PTL Lab with Dr. Tirthak Patel from 2023 to 2025.',
-      'Proposed and led a lab team studying applications of Grover’s algorithm to k-SAT problems.',
-      'Contributed to QCAiEd, a multidisciplinary project with Rice’s Education Department funded by a Rice Undergraduate Scholars Program grant.',
+    role: 'Student Researcher under Dr. Tirthak Patel',
+    place: 'Houston, TX',
+    dates: 'Jan 2023 – Aug 2025',
+    bullets: [
+      'Proposed & led lab team on applications of Grover’s algorithm research solving k-SAT problems',
+      'Developed lab’s grant-funded “QCAiEd” quantum education platform to help democratize learning',
     ],
-    stack: ['Quantum algorithms', 'Qiskit', 'Grover’s algorithm', 'k-SAT'],
   },
   {
     slug: 'nc-state',
-    area: 'lab',
+    area: 'earlier',
+    title: 'Game2Learn Lab',
     org: 'NC State Department of Computer Science',
-    lab: 'Game2Learn Lab',
-    pi: 'Dr. Veronica Catete',
     role: 'Software Engineering Intern',
-    meta: 'Raleigh, NC · Jun 2023 – Aug 2023',
-    summary:
-      'On an NSF-funded project, developed Python applications that bring computational thinking into non-STEM K-12 courses in under-resourced schools, and led user testing with teachers and students.',
-    desc: [
-      'Worked in the Game2Learn Lab with Dr. Veronica Catete on an NSF-funded computing education project.',
-      'Developed Python applications used in under-resourced K-12 classrooms to integrate computational thinking into non-STEM courses.',
-      'Led user testing with teachers and students and revised each application based on their feedback.',
+    place: 'Raleigh, NC',
+    dates: 'Jun 2023 – Aug 2023',
+    bullets: [
+      'Under Dr. Veronica Catete, developed and tested Python applications under an NSF-funded grant, implementing modular algorithms and interactive computational models for underserved K–12 classrooms',
     ],
-    stack: ['Computing education', 'Python', 'User studies', 'NSF'],
   },
 ];
 
-/** The boxes on the research page, in order. */
+/** The sections of the research page, in order. */
 export const AREAS: readonly { id: Area; title: string }[] = [
   { id: 'agents', title: 'Multi-agent systems' },
-  { id: 'lab', title: 'Lab research' },
+  { id: 'earlier', title: 'Quantum computing & CS education' },
 ];
 
-/** Positions in the order the research page shows them. */
-export const POSITIONS_IN_ORDER: readonly Position[] = AREAS.flatMap((a) => POSITIONS.filter((p) => p.area === a.id));
-
+/** Where a position's card is: the research page, scrolled to it. */
 export const positionPath = (p: Position) => `/research/${p.slug}`;
+
+/** "PTL Lab, Rice University Quantum Computing Initiative" */
+export const positionName = (p: Position) => (p.org ? `${p.title}, ${p.org}` : p.title);

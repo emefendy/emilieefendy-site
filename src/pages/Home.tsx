@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
-import { BIO, EMAIL, HIGHLIGHTS, SOCIALS } from '../content';
+import { BIO, EMAIL, SOCIALS } from '../content';
 import { Rich } from '../components/Rich';
-import { asset, Link } from '../router';
+import { asset } from '../router';
 
 export function Home() {
   return (
@@ -15,20 +15,6 @@ export function Home() {
             <Rich parts={parts} />
           </p>
         ))}
-
-        <div className="worked">
-          <p>Selected work:</p>
-          <ul>
-            {HIGHLIGHTS.map((h) => (
-              <li key={h.to}>
-                <Link className="u" to={h.to}>
-                  {h.label}
-                </Link>
-                : {h.note}
-              </li>
-            ))}
-          </ul>
-        </div>
 
         <p className="contact">
           <a className="u" href={`mailto:${EMAIL}`}>

@@ -41,7 +41,7 @@ export type School = {
 export const HARVARD: School = {
   slug: 'harvard',
   name: 'Harvard University',
-  degree: 'A.B. in Computer Science & Physics, concurrent S.M. in Computer Science',
+  degree: 'A.B. in Computer Science & Physics, concurrent S.M. in Computer Science · expected 2029',
   place: 'Cambridge, MA',
   courses: HARVARD_COURSES,
   upcoming: HARVARD_UPCOMING,

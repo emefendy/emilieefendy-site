@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Layout } from './components/Layout';
 import { Lightbox, type LightboxState } from './components/Lightbox';
-import { POSITIONS, PROJECTS, SCHOOLS, type Slide } from './content';
+import { POSITIONS, positionName, PROJECTS, SCHOOLS, type Slide } from './content';
 import { Cv, Projects, Research } from './pages/Lists';
 import { Home } from './pages/Home';
-import { Missing, PositionPage, ProjectPage, SchoolPage } from './pages/Details';
+import { Missing, ProjectPage, SchoolPage } from './pages/Details';
 import { usePath } from './router';
 import { match, type Route } from './routes';
 
@@ -22,7 +22,7 @@ function title(route: Route): string {
       return `CV · ${SITE}`;
     case 'position': {
       const p = POSITIONS.find((x) => x.slug === route.slug);
-      return `${p?.lab ?? p?.org ?? 'Research'} · ${SITE}`;
+      return `${p ? positionName(p) : 'Research'} · ${SITE}`;
     }
     case 'school':
       return `${SCHOOLS.find((s) => s.slug === route.slug)?.name ?? 'Education'} · ${SITE}`;
@@ -51,7 +51,7 @@ export function App() {
         {route.page === 'research' && <Research />}
         {route.page === 'projects' && <Projects />}
         {route.page === 'cv' && <Cv />}
-        {route.page === 'position' && <PositionPage slug={route.slug} onOpenSlides={openSlides} />}
+        {route.page === 'position' && <Research focus={route.slug} />}
         {route.page === 'school' && <SchoolPage slug={route.slug} />}
         {route.page === 'project' && <ProjectPage slug={route.slug} onOpenSlides={openSlides} />}
         {route.page === 'missing' && <Missing />}

@@ -52,6 +52,7 @@ describe('years', () => {
   it('shows one year, or a range when the role spans several', () => {
     expect(years('Cambridge, MA · Jun 2026 – Aug 2026')).toBe('2026');
     expect(years('Houston, TX · Jan 2023 – Aug 2025')).toBe('2023–25');
+    expect(years('Oct 2026 – Present')).toBe('2026–now');
     expect(years('Somewhere')).toBe('');
   });
 });

@@ -96,15 +96,15 @@ a {
 
 .sheet {
   width: 95%;
-  max-width: 840px;
+  max-width: 1040px;
   min-height: 100vh;
-  padding: 20px 20px 50px;
+  padding: 20px 20px 30px;
   background: var(--sheet);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
 }
 
 .inner {
-  max-width: 720px;
+  max-width: 920px;
   margin: 0 auto;
   padding: 0 30px;
 }
@@ -116,7 +116,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 140px 0 30px;
+  padding: 72px 0 26px;
   margin-bottom: 30px;
   border-bottom: 1px solid var(--ink);
 }
@@ -175,7 +175,7 @@ a {
 
 .home {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: 240px minmax(0, 1fr);
   gap: 40px;
   align-items: start;
 }
@@ -197,21 +197,6 @@ a {
 }
 .bio + .bio {
   margin-top: 14px;
-}
-
-.worked {
-  margin-top: 30px;
-}
-.worked p {
-  margin: 0;
-}
-.worked ul {
-  list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
-}
-.worked li + li {
-  margin-top: 5px;
 }
 
 .contact,
@@ -337,6 +322,13 @@ a.row-in:hover .row-lead {
 
 .entry {
   margin-bottom: 20px;
+  scroll-margin-top: 20px;
+}
+.entry.focused .box-head h3 {
+  color: var(--rust);
+}
+.entry-body .bullets {
+  margin: 10px 0 0;
 }
 .entry .box-head h3 {
   margin: 0 0 0 5px;

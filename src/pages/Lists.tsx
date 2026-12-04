@@ -1,25 +1,27 @@
+import { useEffect } from 'react';
 import {
   AREAS,
   HONORS,
   LEADERSHIP,
   POSITIONS,
+  positionName,
   positionPath,
   PROGRAMS,
   PROJECT_GROUPS,
   PROJECTS,
   SCHOOLS,
+  SKILLS,
   SOCIALS,
   TEACHING,
-  type Position,
 } from '../content';
 import { Box, Entry, Row } from '../components/Box';
 import { years } from '../routes';
 
-/** The grey lines under a research card's title: the role, then the institution and PI for lab work or the city. */
-const metaLines = (p: Position) =>
-  p.lab ? [p.role, p.pi ? `${p.org} · with ${p.pi}` : p.org] : [`${p.role} · ${p.meta.split(' · ')[0] ?? ''}`];
-
-export function Research() {
+/** The research page. Opened at /research/<slug>, it scrolls to that card. */
+export function Research({ focus }: { focus?: string }) {
+  useEffect(() => {
+    if (focus) document.getElementById(focus)?.scrollIntoView({ block: 'start' });
+  }, [focus]);
   return (
     <>
       <h1 className="sr-only">Research</h1>
@@ -29,13 +31,18 @@ export function Research() {
           {POSITIONS.filter((p) => p.area === area.id).map((p, i) => (
             <Entry
               key={p.slug}
-              title={p.lab ?? p.org}
-              when={years(p.meta)}
-              meta={metaLines(p)}
-              to={positionPath(p)}
-              delay={(a * 2 + i) * 60}
+              id={p.slug}
+              title={p.title}
+              when={years(p.dates)}
+              meta={[p.role, p.org ? `${p.org} · ${p.place}` : p.place]}
+              focused={p.slug === focus}
+              delay={(a * 3 + i) * 60}
             >
-              <p>{p.summary}</p>
+              <ul className="bullets">
+                {p.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
             </Entry>
           ))}
         </section>
@@ -75,13 +82,7 @@ export function Cv() {
       </Box>
       <Box title="Research & experience" delay={60}>
         {POSITIONS.map((p) => (
-          <Row
-            key={p.slug}
-            to={positionPath(p)}
-            lead={years(p.meta)}
-            title={p.lab ? `${p.lab}, ${p.org}` : p.org}
-            sub={p.role}
-          />
+          <Row key={p.slug} to={positionPath(p)} lead={years(p.dates)} title={positionName(p)} sub={p.role} />
         ))}
       </Box>
       <Box title="Teaching" delay={120}>
@@ -109,6 +110,9 @@ export function Cv() {
         {PROGRAMS.map((title) => (
           <Row key={title} title={title} />
         ))}
+      </Box>
+      <Box title="Skills" delay={420}>
+        <Row title={SKILLS.join(', ')} />
       </Box>
     </>
   );

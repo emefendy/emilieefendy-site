@@ -65,23 +65,29 @@ export function Row({ title, to, lead, note, sub }: RowProps) {
 }
 
 type EntryProps = {
+  /** the element id, so /research/<slug> can scroll to it */
+  id: string;
   title: string;
   /** grey mono text at the right of the title bar, like "2023–25" */
   when?: string;
   /** grey mono lines at the top of the body, like the role */
   meta?: readonly string[];
-  /** the entry's own page */
-  to?: string;
+  /** highlight the card, when the page was opened at it */
+  focused?: boolean;
   delay?: number;
   children: ReactNode;
 };
 
-/** A titled, bordered card: a title bar, then a short write-up and a link to the full page. */
-export function Entry({ title, when, meta, to, delay = 0, children }: EntryProps) {
+/** A titled, bordered card: a title bar, then the role and a short write-up. */
+export function Entry({ id, title, when, meta, focused = false, delay = 0, children }: EntryProps) {
   return (
-    <article className="entry enter" style={{ '--d': `${delay}ms` } as CSSProperties}>
+    <article
+      id={id}
+      className={cx('entry enter', focused && 'focused')}
+      style={{ '--d': `${delay}ms` } as CSSProperties}
+    >
       <div className="box-head">
-        <h3>{to ? <Link to={to}>{title}</Link> : title}</h3>
+        <h3>{title}</h3>
         {when && <span className="when">{when}</span>}
       </div>
       <div className="entry-body">
@@ -93,13 +99,6 @@ export function Entry({ title, when, meta, to, delay = 0, children }: EntryProps
           </p>
         )}
         {children}
-        {to && (
-          <p className="entry-more">
-            <Link className="see" to={to}>
-              details →
-            </Link>
-          </p>
-        )}
       </div>
     </article>
   );

@@ -1,14 +1,5 @@
 import { Fragment } from 'react';
-import {
-  POSITIONS_IN_ORDER,
-  positionPath,
-  PROJECTS_IN_ORDER,
-  SCHOOLS,
-  type Block,
-  type Link as LinkT,
-  type Media,
-  type Slide,
-} from '../content';
+import { PROJECTS_IN_ORDER, SCHOOLS, type Block, type Link as LinkT, type Media, type Slide } from '../content';
 import { Article, Pager } from '../components/Article';
 import { SlideStrip } from '../components/SlideStrip';
 import { asset } from '../router';
@@ -34,41 +25,6 @@ export function ProjectPage({ slug, onOpenSlides }: { slug: string; onOpenSlides
       <Pager
         back={{ label: 'projects', to: '/projects' }}
         next={next && { label: next.title, to: `/projects/${next.slug}` }}
-      />
-    </>
-  );
-}
-
-export function PositionPage({ slug, onOpenSlides }: { slug: string; onOpenSlides: OpenSlides }) {
-  const i = POSITIONS_IN_ORDER.findIndex((p) => p.slug === slug);
-  const job = POSITIONS_IN_ORDER[i]!;
-  const next = after(POSITIONS_IN_ORDER, i);
-  const { show } = job;
-  return (
-    <>
-      <Article
-        kicker={job.meta}
-        title={job.lab ?? job.org}
-        subtitle={job.lab ? `${job.role}, ${job.org}${job.pi ? `, with ${job.pi}` : ''}` : job.role}
-      >
-        {job.desc.map((d) => (
-          <p key={d}>{d}</p>
-        ))}
-        <p className="stack">{job.stack.join(' · ')}</p>
-        {show && (
-          <>
-            <p className="label">Materials</p>
-            <p>{show.note}</p>
-            {show.peek && <Peek slide={show.peek} onOpen={onOpenSlides} />}
-            {show.decks?.map((deck) => (
-              <SlideStrip key={deck.label} deck={deck} layout="wide" onOpen={onOpenSlides} />
-            ))}
-          </>
-        )}
-      </Article>
-      <Pager
-        back={{ label: 'research', to: '/research' }}
-        next={next && { label: next.lab ?? next.org, to: positionPath(next) }}
       />
     </>
   );
@@ -146,18 +102,6 @@ function MediaBlock({ media, onOpenSlides }: { media: Media; onOpenSlides: OpenS
         <span aria-hidden="true">↗</span>
       </span>
     </a>
-  );
-}
-
-function Peek({ slide, onOpen }: { slide: Slide; onOpen: OpenSlides }) {
-  return (
-    <button type="button" className="shot" onClick={() => onOpen([slide], 0)}>
-      <img src={asset(slide.full)} alt={slide.label} loading="lazy" />
-      <span className="shot-cap">
-        <span>{slide.caption}</span>
-        <span aria-hidden="true">↗</span>
-      </span>
-    </button>
   );
 }
 
