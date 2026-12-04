@@ -36,6 +36,7 @@ export const POSITIONS: readonly Position[] = [
     bullets: [
       'Engineered Python testing infrastructure to automate benchmark validation, track regressions across agent versions, and generate reproducible failure reports to improve debugging and test reliability',
       'Coordinated 100+ domain experts worldwide to analyze execution traces and refine evaluation criteria',
+      'Helped build and debug a simulated enterprise environment, a full company’s workflow recreated as a world for AI agents to operate in',
     ],
   },
   {

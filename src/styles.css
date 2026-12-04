@@ -98,7 +98,7 @@ a {
   width: 95%;
   max-width: 1040px;
   min-height: 100vh;
-  padding: 20px 20px 30px;
+  padding: 20px 20px 24px;
   background: var(--sheet);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
 }
@@ -116,7 +116,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 72px 0 26px;
+  padding: 48px 0 22px;
   margin-bottom: 30px;
   border-bottom: 1px solid var(--ink);
 }
@@ -205,7 +205,7 @@ a {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 7.5px;
-  margin: 30px 0 0;
+  margin: 20px 0 0;
   font-family: var(--serif);
 }
 
