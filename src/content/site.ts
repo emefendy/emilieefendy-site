@@ -31,7 +31,7 @@ export const BIO: readonly Rich[] = [
   [
     'I’m currently a researcher in the ',
     { text: 'Du Lab', to: '/research/du-lab' },
-    ' at the Harvard Kempner AI Institute, studying how multi-agent debate and prompting strategies can improve agent few-shot learning. Earlier this year, at ',
+    ' at the Harvard Kempner AI Institute, studying how multi-agent debate and prompting strategies can improve agent few-shot learning. Previously, at ',
     { text: 'QuEra', to: '/research/quera' },
     ', I developed a harness around three specialized, self-improving agents for photonics research, and at ',
     { text: 'Mercor', to: '/research/mercor' },
