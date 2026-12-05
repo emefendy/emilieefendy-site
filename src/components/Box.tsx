@@ -38,14 +38,24 @@ type RowProps = {
   note?: string | undefined;
   /** a second, grey line under the title */
   sub?: string | undefined;
+  /** a small ruled label after the title, like "501(c)(3)" */
+  tag?: string | undefined;
 };
 
-export function Row({ title, to, lead, note, sub }: RowProps) {
+export function Row({ title, to, lead, note, sub, tag }: RowProps) {
   const inside = (
     <>
       {lead !== undefined && <span className="row-lead">{lead}</span>}
       <span className="row-main">
-        <span className="row-title">{title}</span>
+        <span className="row-title">
+          {title}
+          {tag && (
+            <>
+              {' '}
+              <span className="tag">{tag}</span>
+            </>
+          )}
+        </span>
         {sub && <span className="row-sub">{sub}</span>}
       </span>
       {note && <span className="row-note">{note}</span>}

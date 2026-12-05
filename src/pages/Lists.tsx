@@ -3,6 +3,7 @@ import {
   AREAS,
   HONORS,
   LEADERSHIP,
+  NONPROFIT,
   POSITIONS,
   positionName,
   positionPath,
@@ -32,9 +33,9 @@ export function Research({ focus }: { focus?: string }) {
             <Entry
               key={p.slug}
               id={p.slug}
-              title={p.title}
+              title={positionName(p)}
               when={years(p.dates)}
-              meta={[p.role, p.org ? `${p.org} · ${p.place}` : p.place]}
+              meta={[p.role, p.place]}
               focused={p.slug === focus}
               delay={(a * 3 + i) * 60}
             >
@@ -63,7 +64,13 @@ export function Projects() {
           delay={i * 60}
         >
           {PROJECTS.filter((p) => p.group === group.id).map((p) => (
-            <Row key={p.slug} to={`/projects/${p.slug}`} title={p.title} note={p.tags.split(' · ')[0]} />
+            <Row
+              key={p.slug}
+              to={`/projects/${p.slug}`}
+              title={p.title}
+              tag={p.nonprofit ? NONPROFIT : undefined}
+              note={p.tags.split(' · ')[0]}
+            />
           ))}
         </Box>
       ))}

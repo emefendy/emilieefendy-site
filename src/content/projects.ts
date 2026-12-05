@@ -1,6 +1,9 @@
 import { deck } from './deck';
 import type { Project, ProjectGroup } from './types';
 
+/** The label after a nonprofit project's title. */
+export const NONPROFIT = '501(c)(3)';
+
 const ALSF_SCREENS = [
   'Fundraisers near you',
   'Personal fundraising page',
@@ -16,6 +19,7 @@ export const PROJECTS: readonly Project[] = [
     tags: 'Senior SWE · RAG · WordPress',
     title: 'Central Healthcare Workers',
     nonprofit: true,
+    website: 'https://chwcentral.org/',
     logo: { src: 'logos/chw-central.png', alt: 'CHW Central logo' },
     body: [
       {
@@ -34,10 +38,7 @@ export const PROJECTS: readonly Project[] = [
         ],
       },
     ],
-    links: [
-      { label: 'Website', href: 'https://chwcentral.org/' },
-      { label: 'Code', href: 'https://github.com/htong1/chwcentral-search' },
-    ],
+    links: [{ label: 'Code', href: 'https://github.com/htong1/chwcentral-search' }],
   },
   {
     slug: 'computers-4-people',
@@ -45,6 +46,7 @@ export const PROJECTS: readonly Project[] = [
     tags: 'SWE · Electron · Next.js · Computer use',
     title: 'Computers 4 People',
     nonprofit: true,
+    website: 'https://www.computers4people.org/',
     logo: { src: 'logos/computers-4-people.png', alt: 'Computers 4 People logo' },
     body: [
       {
@@ -61,10 +63,7 @@ export const PROJECTS: readonly Project[] = [
         ],
       },
     ],
-    links: [
-      { label: 'Website', href: 'https://www.computers4people.org/' },
-      { label: 'Code', href: 'https://github.com/saranyasingh/t4sg-c4p-2026' },
-    ],
+    links: [{ label: 'Code', href: 'https://github.com/saranyasingh/t4sg-c4p-2026' }],
   },
   {
     slug: '412-food-rescue',
@@ -72,6 +71,7 @@ export const PROJECTS: readonly Project[] = [
     tags: 'SWE · i18n · 3 languages',
     title: '412 Food Rescue',
     nonprofit: true,
+    website: 'https://412foodrescue.org/',
     logo: { src: 'logos/412-food-rescue.png', alt: '412 Food Rescue logo' },
     body: [
       {
@@ -86,10 +86,7 @@ export const PROJECTS: readonly Project[] = [
         ],
       },
     ],
-    links: [
-      { label: 'Website', href: 'https://412foodrescue.org/' },
-      { label: 'Code', href: 'https://github.com/412FoodRescue/app-distribution-server' },
-    ],
+    links: [{ label: 'Code', href: 'https://github.com/412FoodRescue/app-distribution-server' }],
   },
   {
     slug: 'steel-city-codes',
@@ -129,6 +126,7 @@ export const PROJECTS: readonly Project[] = [
     tags: 'Project Lead · UX · Figma',
     title: 'Alex’s Lemonade Stand Foundation',
     nonprofit: true,
+    website: 'https://www.alexslemonade.org/',
     logo: { src: 'logos/alsf.png', alt: 'Alex’s Lemonade Stand Foundation logo' },
     body: [
       {
@@ -158,7 +156,6 @@ export const PROJECTS: readonly Project[] = [
       ),
     },
     links: [
-      { label: 'Website', href: 'https://www.alexslemonade.org/' },
       {
         label: 'Figma',
         href: 'https://www.figma.com/design/xwUC7y0nRId7dV2QzZQeQk/Alex-s-Lemonade-Stand-Foundation-App-Design?node-id=0-1&t=exShkNWUZ9kSTrlF-0',
@@ -171,6 +168,7 @@ export const PROJECTS: readonly Project[] = [
     tags: 'Project Lead · UX · iOS',
     title: 'First Racquet',
     nonprofit: true,
+    website: 'https://firstracquet.org/',
     body: [
       {
         kind: 'p',
@@ -198,7 +196,7 @@ export const PROJECTS: readonly Project[] = [
         (i) => `First Racquet x Apps for Impact slide ${i} of 16`,
       ),
     },
-    links: [{ label: 'Website', href: 'https://firstracquet.org/' }],
+    links: [],
   },
   {
     slug: 'breakthrough',

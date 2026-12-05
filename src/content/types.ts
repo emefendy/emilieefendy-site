@@ -41,7 +41,10 @@ export type Project = {
   title: string;
   /** role first, then a few keywords */
   tags: string;
+  /** a registered 501(c)(3): its title gets that label */
   nonprofit?: boolean;
+  /** the organization's site: the project page's title links to it */
+  website?: string;
   logo?: { src: string; alt: string };
   when?: string;
   body: Block[];

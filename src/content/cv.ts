@@ -27,6 +27,7 @@ export const PROGRAMS: readonly string[] = [
   'MIT Quantum Winter School',
   'Point72 Spring Academy',
   'D.E. Shaw Connect Fellow',
+  'Two Sigma New Seekers Summit',
 ];
 
 export const SKILLS: readonly string[] = [

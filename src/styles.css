@@ -301,6 +301,29 @@ a {
   white-space: nowrap;
 }
 
+/* a small ruled label after a title, like "501(c)(3)" */
+.tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px;
+  border: 1px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0;
+  color: var(--ink);
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.article-head h1 .tag {
+  margin-left: 2px;
+  padding: 0 7px;
+  font-size: 13px;
+  line-height: 22px;
+  vertical-align: 6px;
+}
+
 a.row-in:hover .row-title {
   color: var(--rust);
 }
@@ -398,6 +421,15 @@ a.row-in:hover .row-lead {
   line-height: 40px;
   font-weight: 700;
   letter-spacing: -0.01em;
+}
+.article-head h1 a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: color 0.2s;
+}
+.article-head h1 a:hover {
+  color: var(--rust);
 }
 .kicker {
   margin: 0 0 4px;

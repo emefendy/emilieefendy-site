@@ -74,5 +74,5 @@ export const AREAS: readonly { id: Area; title: string }[] = [
 /** Where a position's card is: the research page, scrolled to it. */
 export const positionPath = (p: Position) => `/research/${p.slug}`;
 
-/** "PTL Lab, Rice University Quantum Computing Initiative" */
-export const positionName = (p: Position) => (p.org ? `${p.title}, ${p.org}` : p.title);
+/** "PTL Lab – Rice University Quantum Computing Initiative" */
+export const positionName = (p: Position) => (p.org ? `${p.title} – ${p.org}` : p.title);

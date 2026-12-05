@@ -1,5 +1,13 @@
 import { Fragment } from 'react';
-import { PROJECTS_IN_ORDER, SCHOOLS, type Block, type Link as LinkT, type Media, type Slide } from '../content';
+import {
+  NONPROFIT,
+  PROJECTS_IN_ORDER,
+  SCHOOLS,
+  type Block,
+  type Link as LinkT,
+  type Media,
+  type Slide,
+} from '../content';
 import { Article, Pager } from '../components/Article';
 import { SlideStrip } from '../components/SlideStrip';
 import { asset } from '../router';
@@ -17,7 +25,14 @@ export function ProjectPage({ slug, onOpenSlides }: { slug: string; onOpenSlides
   const next = after(PROJECTS_IN_ORDER, i);
   return (
     <>
-      <Article kicker={p.nonprofit ? `Nonprofit · ${p.tags}` : p.tags} title={p.title} subtitle={p.when} logo={p.logo}>
+      <Article
+        kicker={p.nonprofit ? `Nonprofit · ${p.tags}` : p.tags}
+        title={p.title}
+        href={p.website}
+        tag={p.nonprofit ? NONPROFIT : undefined}
+        subtitle={p.when}
+        logo={p.logo}
+      >
         <Blocks blocks={p.body} />
         {p.media && <MediaBlock media={p.media} onOpenSlides={onOpenSlides} />}
         <Links links={p.links} />
